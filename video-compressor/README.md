@@ -32,3 +32,10 @@ python compressor.py meu_video.mp4 35 -o resultado.mp4
 - Codifica em H.264 com **duas passadas**, o método mais preciso para acertar o tamanho.
 - Se o alvo for muito pequeno, diminui a resolução (1080p → 720p → 480p…) para manter a imagem nítida.
 - Se o arquivo final passar do alvo, refaz automaticamente com um bitrate um pouco menor.
+
+## Versão para celular (navegador)
+
+`web/index.html` é uma página única que comprime o vídeo no próprio aparelho (WebCodecs),
+sem enviar nada para servidor. Funciona no Chrome (Android) e no Safari (iOS 17+).
+`web/app.html` é o código-fonte; `web/build.py` embute as bibliotecas
+(mp4box.js 0.5.2 e mp4-muxer 5.2.2) e gera o `index.html`.
